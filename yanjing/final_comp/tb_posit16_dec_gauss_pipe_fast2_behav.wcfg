@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_posit16_dec_gauss_pipe_fast2_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_posit16_dec_gauss_pipe_fast2" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0fs"></ZoomStartTime>
+      <ZoomEndTime time="280001fs"></ZoomEndTime>
+      <Cursor1Time time="195941fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="116"></NameColumnWidth>
+      <ValueColumnWidth column_width="90"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="39" />
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/ar" type="array">
+      <obj_property name="ElementShortName">ar[15:0]</obj_property>
+      <obj_property name="ObjectShortName">ar[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/ai" type="array">
+      <obj_property name="ElementShortName">ai[15:0]</obj_property>
+      <obj_property name="ObjectShortName">ai[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/br" type="array">
+      <obj_property name="ElementShortName">br[15:0]</obj_property>
+      <obj_property name="ObjectShortName">br[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/bi" type="array">
+      <obj_property name="ElementShortName">bi[15:0]</obj_property>
+      <obj_property name="ObjectShortName">bi[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/yr" type="array">
+      <obj_property name="ElementShortName">yr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">yr[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/yi" type="array">
+      <obj_property name="ElementShortName">yi[15:0]</obj_property>
+      <obj_property name="ObjectShortName">yi[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/eo" type="array">
+      <obj_property name="ElementShortName">eo[9:0]</obj_property>
+      <obj_property name="ObjectShortName">eo[9:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/mo" type="array">
+      <obj_property name="ElementShortName">mo[17:0]</obj_property>
+      <obj_property name="ObjectShortName">mo[17:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p1/so" type="logic">
+      <obj_property name="ElementShortName">so</obj_property>
+      <obj_property name="ObjectShortName">so</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p1/eo" type="array">
+      <obj_property name="ElementShortName">eo[9:0]</obj_property>
+      <obj_property name="ObjectShortName">eo[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p1/mo" type="array">
+      <obj_property name="ElementShortName">mo[17:0]</obj_property>
+      <obj_property name="ObjectShortName">mo[17:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p1/zo" type="logic">
+      <obj_property name="ElementShortName">zo</obj_property>
+      <obj_property name="ObjectShortName">zo</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p1/no" type="logic">
+      <obj_property name="ElementShortName">no</obj_property>
+      <obj_property name="ObjectShortName">no</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p2/eo" type="array">
+      <obj_property name="ElementShortName">eo[9:0]</obj_property>
+      <obj_property name="ObjectShortName">eo[9:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p2/mo" type="array">
+      <obj_property name="ElementShortName">mo[17:0]</obj_property>
+      <obj_property name="ObjectShortName">mo[17:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/mo" type="array">
+      <obj_property name="ElementShortName">mo[17:0]</obj_property>
+      <obj_property name="ObjectShortName">mo[17:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/so" type="logic">
+      <obj_property name="ElementShortName">so</obj_property>
+      <obj_property name="ObjectShortName">so</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/eo" type="array">
+      <obj_property name="ElementShortName">eo[9:0]</obj_property>
+      <obj_property name="ObjectShortName">eo[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/mo" type="array">
+      <obj_property name="ElementShortName">mo[17:0]</obj_property>
+      <obj_property name="ObjectShortName">mo[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/zo" type="logic">
+      <obj_property name="ElementShortName">zo</obj_property>
+      <obj_property name="ObjectShortName">zo</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/no" type="logic">
+      <obj_property name="ElementShortName">no</obj_property>
+      <obj_property name="ObjectShortName">no</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_add_asum/raw_valid" type="logic">
+      <obj_property name="ElementShortName">raw_valid</obj_property>
+      <obj_property name="ObjectShortName">raw_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_add_asum/raw_e_base" type="array">
+      <obj_property name="ElementShortName">raw_e_base[9:0]</obj_property>
+      <obj_property name="ObjectShortName">raw_e_base[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_add_asum/raw_mag" type="array">
+      <obj_property name="ElementShortName">raw_mag[22:0]</obj_property>
+      <obj_property name="ObjectShortName">raw_mag[22:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/so" type="logic">
+      <obj_property name="ElementShortName">so</obj_property>
+      <obj_property name="ObjectShortName">so</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/eo" type="array">
+      <obj_property name="ElementShortName">eo[9:0]</obj_property>
+      <obj_property name="ObjectShortName">eo[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/mo" type="array">
+      <obj_property name="ElementShortName">mo[17:0]</obj_property>
+      <obj_property name="ObjectShortName">mo[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/no" type="logic">
+      <obj_property name="ElementShortName">no</obj_property>
+      <obj_property name="ObjectShortName">no</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/s1_raw_mag" type="array">
+      <obj_property name="ElementShortName">s1_raw_mag[22:0]</obj_property>
+      <obj_property name="ObjectShortName">s1_raw_mag[22:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/s2_raw_mag" type="array">
+      <obj_property name="ElementShortName">s2_raw_mag[22:0]</obj_property>
+      <obj_property name="ObjectShortName">s2_raw_mag[22:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/yr" type="array">
+      <obj_property name="ElementShortName">yr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">yr[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/yi" type="array">
+      <obj_property name="ElementShortName">yi[15:0]</obj_property>
+      <obj_property name="ObjectShortName">yi[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/k1_r1" type="array">
+      <obj_property name="ElementShortName">k1_r1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">k1_r1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/t1_r2" type="array">
+      <obj_property name="ElementShortName">t1_r2[32:0]</obj_property>
+      <obj_property name="ObjectShortName">t1_r2[32:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/sum_r3" type="array">
+      <obj_property name="ElementShortName">sum_r3[32:0]</obj_property>
+      <obj_property name="ObjectShortName">sum_r3[32:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/sum_r3" type="array">
+      <obj_property name="ElementShortName">sum_r3[32:0]</obj_property>
+      <obj_property name="ObjectShortName">sum_r3[32:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit16_dec_gauss_pipe_fast2/dut/u_mul_p3/shift_c" type="array">
+      <obj_property name="ElementShortName">shift_c[31:0]</obj_property>
+      <obj_property name="ObjectShortName">shift_c[31:0]</obj_property>
+   </wvobject>
+</wave_config>

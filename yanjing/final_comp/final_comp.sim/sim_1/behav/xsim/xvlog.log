@@ -1,0 +1,14 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_dec_gauss_pipe_fast2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module posit16_dec_gauss_pipe_fast2
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_es1_decode_noloop.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module posit16_es1_decode_noloop
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_es1_encode_pipe1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module posit16_es1_encode_pipe1
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_addsub_pipe2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module posit_dec_addsub_pipe2
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_exact.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module posit_dec_mul_exact
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_p3approx_raw.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module posit_dec_mul_p3approx_raw
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/paper_design/final_comp/final_comp/final_comp.srcs/sim_1/new/tb_posit16_dec_gauss_pipe_fast2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_posit16_dec_gauss_pipe_fast2

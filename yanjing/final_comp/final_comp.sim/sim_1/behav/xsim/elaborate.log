@@ -1,0 +1,19 @@
+Vivado Simulator 2019.2
+Copyright 1986-1999, 2001-2019 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2019.2/bin/unwrapped/win64.o/xelab.exe -wto 64a00a5e08c541429fb8205c36871618 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_posit16_dec_gauss_pipe_fast2_behav xil_defaultlib.tb_posit16_dec_gauss_pipe_fast2 xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.posit16_es1_decode_noloop
+Compiling module xil_defaultlib.posit_dec_addsub_pipe2_default
+Compiling module xil_defaultlib.posit_dec_mul_exact
+Compiling module xil_defaultlib.posit_dec_mul_p3approx_raw_defau...
+Compiling module xil_defaultlib.posit16_es1_encode_pipe1
+Compiling module xil_defaultlib.posit16_dec_gauss_pipe_fast2
+Compiling module xil_defaultlib.tb_posit16_dec_gauss_pipe_fast2
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_posit16_dec_gauss_pipe_fast2_behav

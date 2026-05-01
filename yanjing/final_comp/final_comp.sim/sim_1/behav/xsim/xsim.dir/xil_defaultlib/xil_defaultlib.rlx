@@ -1,0 +1,15 @@
+0.6
+2019.2
+Nov  6 2019
+21:57:16
+D:/paper_design/final_comp/final_comp/final_comp.sim/sim_1/behav/xsim/glbl.v,1573089660,verilog,,,,glbl,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sim_1/new/tb_posit16_dec_gauss_pipe_fast2.v,1776080072,verilog,,,,tb_posit16_dec_gauss_pipe_fast2,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/lod.v,1776091135,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/p3_approx_unit.v,,lod,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/p3_approx_unit.v,1776095171,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_dec_gauss_pipe_fast2.v,,p3_approx_unit,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_dec_gauss_pipe_fast2.v,1776110791,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_es1_decode_noloop.v,,posit16_dec_gauss_pipe_fast2,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_es1_decode_noloop.v,1776091414,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_es1_encode_pipe1.v,,posit16_es1_decode_noloop,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit16_es1_encode_pipe1.v,1776079813,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_addsub_pipe2.v,,posit16_es1_encode_pipe1,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_addsub_pipe2.v,1776096956,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_exact.v,,posit_dec_addsub_pipe2,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_exact.v,1776079668,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_p3approx_raw.v,,posit_dec_mul_exact,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_p3approx.v,1776092449,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sim_1/new/tb_posit16_dec_gauss_pipe_fast2.v,,posit_dec_mul_p3approx,,,,,,,,
+D:/paper_design/final_comp/final_comp/final_comp.srcs/sources_1/new/posit_dec_mul_p3approx_raw.v,1776113258,verilog,,D:/paper_design/final_comp/final_comp/final_comp.srcs/sim_1/new/tb_posit16_dec_gauss_pipe_fast2.v,,posit_dec_mul_p3approx_raw,,,,,,,,

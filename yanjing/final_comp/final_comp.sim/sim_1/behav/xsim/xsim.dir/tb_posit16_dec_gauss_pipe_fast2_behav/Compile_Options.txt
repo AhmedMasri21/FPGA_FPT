@@ -1,0 +1,1 @@
+-wto "64a00a5e08c541429fb8205c36871618" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "unisims_ver" -L "unimacro_ver" -L "secureip" --snapshot "tb_posit16_dec_gauss_pipe_fast2_behav" "xil_defaultlib.tb_posit16_dec_gauss_pipe_fast2" "xil_defaultlib.glbl" -log "elaborate.log" 
