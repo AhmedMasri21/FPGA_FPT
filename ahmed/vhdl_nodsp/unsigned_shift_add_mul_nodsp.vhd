@@ -1,8 +1,9 @@
-library ieee;
-use ieee.std_logic_1164.all;
-use ieee.numeric_std.all;
-
 -- ============================================================
+-- Queen's University Belfast
+-- Authort: Ahmed M A Gibriel
+-- Date: 11/05/2026
+-- Version: 1.0
+-- Description:
 -- Unsigned Shift-Add Multiplier, No-DSP Intended
 --
 -- Purpose:
@@ -22,6 +23,14 @@ use ieee.numeric_std.all;
 --   - May be slower than DSP-based multiplication
 -- ============================================================
 
+
+
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+
+
 entity unsigned_shift_add_mul_nodsp is
     generic (
         W : integer := 18
@@ -35,7 +44,7 @@ end entity;
 
 architecture rtl of unsigned_shift_add_mul_nodsp is
 
-    -- Tell Vivado that this architecture should not use DSP resources.
+    -- this architecture should not use DSP resources.
     -- The shift-add code should already avoid DSPs, but this reinforces intent.
     attribute use_dsp : string;
     attribute use_dsp of rtl : architecture is "no";
@@ -49,7 +58,7 @@ begin
         acc_v := (others => '0');
         a_ext := resize(a, 2*W);
 
-        -- Classic shift-add multiplication.
+        -- classic shift-add multiplication.
         -- For every '1' bit in b, add a shifted version of a.
         for i in 0 to W-1 loop
             if b(i) = '1' then
