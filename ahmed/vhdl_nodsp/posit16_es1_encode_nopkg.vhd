@@ -134,36 +134,42 @@ begin
 
 
 
-                if k_v >= 0 then
-
-                    for i in 0 to k_v loop
+            if k_v >= 0 then
+            
+                -- Write k+1 ones using a fixed loop bound
+                for i in 0 to N-2 loop
+                    if i <= k_v then
                         if bit_pos_v >= 0 then
                             out_v(bit_pos_v) := '1';
                             bit_pos_v := bit_pos_v - 1;
                         end if;
-                    end loop;
-
-                    -- terminating zero
-                    if bit_pos_v >= 0 then
-                        out_v(bit_pos_v) := '0';
-                        bit_pos_v := bit_pos_v - 1;
                     end if;
+                end loop;
+            
+                -- terminating zero
+                if bit_pos_v >= 0 then
+                    out_v(bit_pos_v) := '0';
+                    bit_pos_v := bit_pos_v - 1;
+                end if;
 
                 else
-
-                    for i in 0 to (-k_v - 1) loop
-                        if bit_pos_v >= 0 then
-                            out_v(bit_pos_v) := '0';
-                            bit_pos_v := bit_pos_v - 1;
+                
+                    -- Write -k zeros using a fixed loop bound
+                    for i in 0 to N-2 loop
+                        if i <= (-k_v - 1) then
+                            if bit_pos_v >= 0 then
+                                out_v(bit_pos_v) := '0';
+                                bit_pos_v := bit_pos_v - 1;
+                            end if;
                         end if;
                     end loop;
-
+                
                     -- terminating one
                     if bit_pos_v >= 0 then
                         out_v(bit_pos_v) := '1';
                         bit_pos_v := bit_pos_v - 1;
                     end if;
-
+                
                 end if;
 
                 -- ------------------------------------------------
@@ -190,15 +196,17 @@ begin
                 -- ------------------------------------------------
                 frac_idx_v := FM-2;
 
-                while bit_pos_v >= 0 loop
-                    if frac_idx_v >= 0 then
-                        out_v(bit_pos_v) := std_logic(mant_mag(frac_idx_v));
-                        frac_idx_v := frac_idx_v - 1;
-                    else
-                        out_v(bit_pos_v) := '0';
+                for i in 0 to N-1 loop
+                    if bit_pos_v >= 0 then
+                        if frac_idx_v >= 0 then
+                            out_v(bit_pos_v) := std_logic(mant_mag(frac_idx_v));
+                            frac_idx_v := frac_idx_v - 1;
+                        else
+                            out_v(bit_pos_v) := '0';
+                        end if;
+                
+                        bit_pos_v := bit_pos_v - 1;
                     end if;
-
-                    bit_pos_v := bit_pos_v - 1;
                 end loop;
 
 
