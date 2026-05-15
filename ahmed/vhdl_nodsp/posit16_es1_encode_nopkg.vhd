@@ -2,7 +2,7 @@
 -- Queen's University Belfast
 -- Authort: Ahmed M A Gibriel
 -- Date: 1205/2026
--- Version: 1.0
+-- Version: 1.1
 -- Description:
 -- POSIT16 ES=1 Encoder
 --
