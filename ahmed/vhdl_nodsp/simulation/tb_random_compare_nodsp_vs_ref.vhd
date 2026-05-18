@@ -49,11 +49,17 @@ architecture sim of tb_random_compare_nodsp_vs_ref is
     signal dut_y : std_logic_vector(N-1 downto 0);
     signal ref_y : std_logic_vector(N-1 downto 0);
 
+    signal match : std_logic;
+
 begin
+
 
     -- 100 MHz simulation clock.
     clk <= not clk after 5 ns;
 
+
+
+    match <= '1' when dut_y = ref_y else '0';
     -- --------------------------------------------------------
     -- DUT: no-DSP implementation
     -- --------------------------------------------------------
