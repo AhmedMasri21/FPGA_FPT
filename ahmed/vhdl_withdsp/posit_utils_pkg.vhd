@@ -5,9 +5,7 @@
 -- Description:
 -- Shard utility functions for POSIT modules
 --
--- Purpose:
---   It is used only in simulation to compare against the no-DSP
---   shift-add multiplier
+
 -- ============================================================
 
 library ieee;
