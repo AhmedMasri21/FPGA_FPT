@@ -99,8 +99,11 @@ begin
             k1_r1    <= 0;
 
         elsif rising_edge(clk) then
-            v_r1     <= s1_valid and s2_valid and
-                        std_logic'('1') when (s1_raw_mag /= 0 and s2_raw_mag /= 0) else '0';
+            if s1_valid = '1' and s2_valid = '1' and s1_raw_mag /= 0 and s2_raw_mag /= 0 then
+                v_r1 <= '1';
+            else
+                v_r1 <= '0';
+            end if;
 
             so_r1    <= s1_sign xor s2_sign;
             ebase_r1 <= s1_e_base + s2_e_base;
