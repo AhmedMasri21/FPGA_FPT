@@ -105,8 +105,8 @@ begin
         );
 
     stim : process
-        file vector_file : text open read_mode is "complex_vectors.txt";
-        file result_file : text open write_mode is "complex_results.txt";
+        file vector_file : text open read_mode is "C:/Users/40491140/Documents/posit_multiplier/fpt2026_complexpositmultiplier/ahmed/vhdl_withdsp/complex_vectors.txt";
+        file result_file : text open write_mode is "C:/Users/40491140/Documents/posit_multiplier/fpt2026_complexpositmultiplier/ahmed/vhdl_withdsp/complex_results.txt";
 
         variable L_in  : line;
         variable L_out : line;
