@@ -303,10 +303,21 @@ begin
                 zo <= zo_r1;
                 no <= no_r1;
 
-                raw_valid  <= '0';
-                raw_sign   <= '0';
-                raw_e_base <= (others => '0');
-                raw_mag    <= (others => '0');
+                -- raw_valid  <= '0';
+                -- raw_sign   <= '0';
+                -- raw_e_base <= (others => '0');
+                -- raw_mag    <= (others => '0');
+                if zo_r1 = '0' and no_r1 = '0' then
+                    raw_valid  <= '1';
+                    raw_sign   <= so_r1;
+                    raw_e_base <= eo_r1;
+                    raw_mag    <= resize(shift_left(resize(mo_r1, FM+G), G), FM+G+1);
+                else
+                    raw_valid  <= '0';
+                    raw_sign   <= '0';
+                    raw_e_base <= (others => '0');
+                    raw_mag    <= (others => '0');
+                end if;
 
             elsif sum_valid_r1 = '1' then
 
