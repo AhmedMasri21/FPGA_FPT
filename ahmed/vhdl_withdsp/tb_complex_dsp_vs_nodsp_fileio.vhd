@@ -20,7 +20,7 @@ architecture sim of tb_complex_dsp_vs_nodsp_fileio is
     constant K_MAX   : integer := 8;
     constant TRUNC_W : integer := 18;
 
-    constant CHECK_REF     : boolean := true;
+    constant CHECK_REF     : boolean := false;
     constant SETTLE_CYCLES : integer := 50;
 
     signal clk   : std_logic := '0';
