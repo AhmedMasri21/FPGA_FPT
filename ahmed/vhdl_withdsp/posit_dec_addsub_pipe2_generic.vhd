@@ -256,15 +256,15 @@ begin
                 end if;
 
                 if s_big_v = '1' then
-                    a_sig_v := -signed('00' & std_logic_vector(big_ext_v));
+                    a_sig_v := -signed("00" & std_logic_vector(big_ext_v));
                 else
-                    a_sig_v := signed('00' & std_logic_vector(big_ext_v));
+                    a_sig_v := signed("00" & std_logic_vector(big_ext_v));
                 end if;
 
                 if s_sml_v = '1' then
-                    b_sig_v := -signed('00' & std_logic_vector(sml_sh_v));
+                    b_sig_v := -signed("00" & std_logic_vector(sml_sh_v));
                 else
-                    b_sig_v := signed('00' & std_logic_vector(sml_sh_v));
+                    b_sig_v := signed("00" & std_logic_vector(sml_sh_v));
                 end if;
 
                 sum_sig_r1   <= a_sig_v + b_sig_v;
