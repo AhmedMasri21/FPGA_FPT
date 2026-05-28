@@ -1,8 +1,4 @@
-# directed_and_random_vectors.py  --  COMPLETE CORRECTED VERSION
-# Generates complex_vectors.txt with format:
-#   ar ai br bi ref_yr ref_yi     (6 hex values per line, space-separated)
-# Compatible with tb_complex_dsp_vs_nodsp_fileio.vhd when CHECK_REF = true.
-
+# generating directed and random test vectors for the complex posit multiplier
 from pathlib import Path
 import random
 import math
@@ -44,11 +40,11 @@ def decode_posit16(p: int) -> float:
     return -val if sign else val
 
 
-# ------------------------------------------------------------------ #
-# Posit(16, ES=1) encoder                                            #
-# Returns the 16-bit pattern for real-number value v.                #
-# Truncates fraction bits (same rounding as the VHDL encoder).       #
-# ------------------------------------------------------------------ #
+
+# Posit(16, ES=1)                                             
+# Returns the 16-bit pattern for real-number value v.                
+# Truncates fraction bits (same rounding as the VHDL encoder).       
+
 def encode_posit16(v: float) -> int:
     if v == 0:                        return 0x0000
     if math.isnan(v) or math.isinf(v): return 0x8000
@@ -108,9 +104,7 @@ def encode_posit16(v: float) -> int:
     return out & 0x7FFF
 
 
-# ------------------------------------------------------------------ #
-# Test vector generation                                             #
-# ------------------------------------------------------------------ #
+# Test vector generation                                             
 N          = 16
 NUM_RANDOM = 10000
 
@@ -170,4 +164,3 @@ for ar,ai,br,bi in directed:
     print(f"  {ar:04X} {ai:04X} {br:04X} {bi:04X}  {ry:04X}   {iy:04X}")
 
 
-    
