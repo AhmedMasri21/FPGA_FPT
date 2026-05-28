@@ -338,7 +338,7 @@ begin
                     raw_valid  <= '1';
                     raw_sign   <= sum_sign_s;
                     raw_e_base <= e_base_r1;
-                    raw_mag    <= sum_abs_s;
+                    raw_mag    <= sum_abs_s(FM+G downto 0);
 
                     -- Normal decoded output.
                     so <= sum_sign_s;
