@@ -1,7 +1,7 @@
 -- Queen's University Belfast
 -- Authort: Ahmed M A Gibriel
 -- Date: 21/05/2026
--- Version: 1.0
+-- Version: 1.1
 --
 -- Entity: posit_complex_gauss_generic
 --
@@ -115,12 +115,12 @@ architecture rtl of posit_complex_gauss_generic is
     -- by the raw approximate P3 multiplier.
 
 
-    type raw_t is record
-        valid  : std_logic;
-        sign   : std_logic;
-        e_base : signed(SCALE_W-1 downto 0);
-        mag    : unsigned(FM+G downto 0);
-    end record;
+    -- type raw_t is record
+    --     valid  : std_logic;
+    --     sign   : std_logic;
+    --     e_base : signed(SCALE_W-1 downto 0);
+    --     mag    : unsigned(FM+G downto 0);
+    -- end record;
 
    --function used for reset to defaults
     function dec_zero return dec_t is
@@ -168,8 +168,8 @@ architecture rtl of posit_complex_gauss_generic is
     signal asum_p2 : dec_t;
     signal bsum_p2 : dec_t;
 
-    signal raw_asum_p2 : raw_t;
-    signal raw_bsum_p2 : raw_t;
+    -- signal raw_asum_p2 : raw_t;
+    -- signal raw_bsum_p2 : raw_t;
 
     -- ============================================================
     -- Delay original decoded values by two cycles so that they
@@ -195,7 +195,7 @@ architecture rtl of posit_complex_gauss_generic is
     signal p1_r4 : dec_t;
     signal p2_r4 : dec_t;
     signal p3_r4 : dec_t;
-
+    signal p3_d : dec_array_t(5 to 8);
     signal out_nar_any_r4 : std_logic;
 
     -- ============================================================
@@ -409,10 +409,10 @@ begin
             zo => asum_p2.z,
             no => asum_p2.n,
 
-            raw_valid  => raw_asum_p2.valid,
-            raw_sign   => raw_asum_p2.sign,
-            raw_e_base => raw_asum_p2.e_base,
-            raw_mag    => raw_asum_p2.mag
+            raw_valid  => open,
+            raw_sign   => open,
+            raw_e_base => open,
+            raw_mag    => open
         );
 
     u_add_bsum : entity work.posit_dec_addsub_pipe2_generic
@@ -445,10 +445,10 @@ begin
             zo => bsum_p2.z,
             no => bsum_p2.n,
 
-            raw_valid  => raw_bsum_p2.valid,
-            raw_sign   => raw_bsum_p2.sign,
-            raw_e_base => raw_bsum_p2.e_base,
-            raw_mag    => raw_bsum_p2.mag
+            raw_valid  => open,
+            raw_sign   => open,
+            raw_e_base => open,
+            raw_mag    => open
         );
 
     -- ============================================================
@@ -550,34 +550,31 @@ begin
             no => p2_c4.n
         );
 
-    u_mul_p3 : entity work.posit_dec_mul_p3approx_raw_generic
-        generic map (
-            FM      => FM,
-            SCALE_W => SCALE_W,
-            G       => G,
-            K_MAX   => K_MAX
-        )
-        port map (
-            clk   => clk,
-            rst_n => rst_n,
+    u_mul_p3 : entity work.posit_dec_mul_exact_generic
+    generic map (
+        FM      => FM,
+        SCALE_W => SCALE_W,
+        USE_DSP => USE_DSP
+    )
+    port map (
+        sa => asum_p2.s,
+        ea => asum_p2.e,
+        ma => asum_p2.m,
+        za => asum_p2.z,
+        na => asum_p2.n,
 
-            s1_valid   => raw_asum_p2.valid,
-            s1_sign    => raw_asum_p2.sign,
-            s1_e_base  => raw_asum_p2.e_base,
-            s1_raw_mag => raw_asum_p2.mag,
+        sb => bsum_p2.s,
+        eb => bsum_p2.e,
+        mb => bsum_p2.m,
+        zb => bsum_p2.z,
+        nb => bsum_p2.n,
 
-            s2_valid   => raw_bsum_p2.valid,
-            s2_sign    => raw_bsum_p2.sign,
-            s2_e_base  => raw_bsum_p2.e_base,
-            s2_raw_mag => raw_bsum_p2.mag,
-
-            so => p3_c4.s,
-            eo => p3_c4.e,
-            mo => p3_c4.m,
-            zo => p3_c4.z,
-            no => p3_c4.n
-        );
-
+        so => p3_c4.s,
+        eo => p3_c4.e,
+        mo => p3_c4.m,
+        zo => p3_c4.z,
+        no => p3_c4.n
+    );
     -- Register P1, P2, P3.
     process(clk, rst_n)
     begin
@@ -618,6 +615,10 @@ begin
             for i in p2_d'range loop
                 p2_d(i) <= dec_zero;
             end loop;
+            
+            for i in p3_d'range loop
+                p3_d(i) <= dec_zero;
+            end loop;
 
             out_nar_any_r5  <= '0';
             out_nar_any_r6  <= '0';
@@ -638,6 +639,12 @@ begin
             p2_d(8)  <= p2_d(7);
             p2_d(9)  <= p2_d(8);
             p2_d(10) <= p2_d(9);
+
+            p3_d(5) <= p3_r4;
+            p3_d(6) <= p3_d(5);
+            p3_d(7) <= p3_d(6);
+            p3_d(8) <= p3_d(7);
+
 
             out_nar_any_r5  <= out_nar_any_r4;
             out_nar_any_r6  <= out_nar_any_r5;
@@ -706,11 +713,11 @@ begin
             clk   => clk,
             rst_n => rst_n,
 
-            sa => p3_r4.s,
-            ea => p3_r4.e,
-            ma => p3_r4.m,
-            za => p3_r4.z,
-            na => p3_r4.n,
+            sa => p3_d(8).s,
+            ea => p3_d(8).e,
+            ma => p3_d(8).m,
+            za => p3_d(8).z,
+            na => p3_d(8).n,
 
             sb => p1_d(8).s,
             eb => p1_d(8).e,
