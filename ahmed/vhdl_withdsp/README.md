@@ -219,9 +219,9 @@ The design supports any posit(N, ES) configuration by changing generics. The tab
 │   ├── posit_complex_gauss_generic.vhd     Shared 14-cycle pipeline core
 │   ├── posit_complex_gauss_dsp_top.vhd     Top-level: USE_DSP = true
 │   ├── posit_complex_gauss_nodsp_top.vhd   Top-level: USE_DSP = false
-│   ├── posit_dec_mul_p3approx_generic.vhd  (Reference only — not used)
-│   ├── posit_dec_mul_p3approx_raw_generic.vhd (Reference only — not used)
-│   └── p3_approx_unit_generic.vhd          (Reference only — not used)
+│   ├── posit_dec_mul_p3approx_generic.vhd  (will be used in the approx. design  — not used yet)
+│   ├── posit_dec_mul_p3approx_raw_generic.vhd (will be used in the approx. design  — not used yet)
+│   └── p3_approx_unit_generic.vhd          (will be used in the approx. design  — not used yet)
 │
 ├── sim/
 │   ├── tb_complex_dsp_vs_nodsp_fileio.vhd  File-I/O testbench
@@ -388,15 +388,15 @@ The critical path is expected to run through the `posit_dec_addsub_pipe2_generic
 
 ### Waveform — Directed test (1+j)×(1+j) = 0+2j
 
-![Directed test waveform showing 14-cycle pipeline latency](images/waveform_directed_1pj_sq.png)
+![Directed test waveform showing 14-cycle pipeline latency](images/waveform_directed_1pj_sq.PNG)
 
 ### Waveform — NaR propagation
 
-![NaR propagation waveform](images/waveform_nar.png)
+![NaR propagation waveform](images/waveform_nar.PNG)
 
 ### Waveform — impl_match over random tests
 
-![impl_match signal showing DSP and no-DSP always agree](images/waveform_impl_match.png)
+![impl_match signal showing DSP and no-DSP always agree](images/waveform_impl_match.PNG)
 
 
 ```
