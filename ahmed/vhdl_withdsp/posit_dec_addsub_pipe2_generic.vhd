@@ -109,12 +109,12 @@ architecture rtl of posit_dec_addsub_pipe2_generic is
 
     signal bypass_r1    : std_logic := '0';
     signal sum_valid_r1 : std_logic := '0';
-    signal sum_sig_r1   : signed(W downto 0) := (others => '0');
+    signal sum_sig_r1   : signed(W + 1 downto 0) := (others => '0');
     signal e_base_r1    : signed(SCALE_W-1 downto 0) := (others => '0');
 
     -- LOD-related signals for stage 2
     signal sum_sign_s : std_logic;
-    signal sum_abs_s  : unsigned(W downto 0);
+    signal sum_abs_s  : unsigned(W+1 downto 0);
     signal mag_w_s    : unsigned(W-1 downto 0);
     signal lod_k_s    : unsigned(K_W-1 downto 0);
     signal lod_valid_s: std_logic;
@@ -125,9 +125,9 @@ begin
     -- Absolute value of registered signed sum.
     -- This is combinational logic feeding the stage-2 LOD.
     -- ------------------------------------------------------------
-    sum_sign_s <= sum_sig_r1(W);
+    sum_sign_s <= sum_sig_r1(W + 1);
 
-    sum_abs_s <= unsigned(-sum_sig_r1) when sum_sig_r1(W) = '1'
+    sum_abs_s <= unsigned(-sum_sig_r1) when sum_sig_r1(W + 1) = '1'
                  else unsigned(sum_sig_r1);
 
     mag_w_s <= sum_abs_s(W-1 downto 0);
@@ -162,8 +162,8 @@ begin
         variable sml_ext_v : unsigned(W-1 downto 0);
         variable sml_sh_v  : unsigned(W-1 downto 0);
 
-        variable a_sig_v   : signed(W downto 0);
-        variable b_sig_v   : signed(W downto 0);
+        variable a_sig_v   : signed(W + 1 downto 0);
+        variable b_sig_v   : signed(W + 1 downto 0);
     begin
         if rst_n = '0' then
             no_r1        <= '0';
@@ -256,15 +256,15 @@ begin
                 end if;
 
                 if s_big_v = '1' then
-                    a_sig_v := -signed('0' & std_logic_vector(big_ext_v));
+                    a_sig_v := -signed("00" & std_logic_vector(big_ext_v));
                 else
-                    a_sig_v := signed('0' & std_logic_vector(big_ext_v));
+                    a_sig_v := signed("00" & std_logic_vector(big_ext_v));
                 end if;
 
                 if s_sml_v = '1' then
-                    b_sig_v := -signed('0' & std_logic_vector(sml_sh_v));
+                    b_sig_v := -signed("00" & std_logic_vector(sml_sh_v));
                 else
-                    b_sig_v := signed('0' & std_logic_vector(sml_sh_v));
+                    b_sig_v := signed("00" & std_logic_vector(sml_sh_v));
                 end if;
 
                 sum_sig_r1   <= a_sig_v + b_sig_v;
@@ -279,7 +279,7 @@ begin
     -- Stage 2: output register and normalisation.
     -- ------------------------------------------------------------
     process(clk, rst_n)
-        variable mag_v : unsigned(W downto 0);
+        variable mag_v : unsigned(W + 1 downto 0);
         variable shl_v : integer;
     begin
         if rst_n = '0' then
@@ -303,10 +303,21 @@ begin
                 zo <= zo_r1;
                 no <= no_r1;
 
-                raw_valid  <= '0';
-                raw_sign   <= '0';
-                raw_e_base <= (others => '0');
-                raw_mag    <= (others => '0');
+                -- raw_valid  <= '0';
+                -- raw_sign   <= '0';
+                -- raw_e_base <= (others => '0');
+                -- raw_mag    <= (others => '0');
+                if zo_r1 = '0' and no_r1 = '0' then
+                    raw_valid  <= '1';
+                    raw_sign   <= so_r1;
+                    raw_e_base <= eo_r1;
+                    raw_mag    <= resize(shift_left(resize(mo_r1, FM+G), G), FM+G+1);
+                else
+                    raw_valid  <= '0';
+                    raw_sign   <= '0';
+                    raw_e_base <= (others => '0');
+                    raw_mag    <= (others => '0');
+                end if;
 
             elsif sum_valid_r1 = '1' then
 
@@ -327,7 +338,7 @@ begin
                     raw_valid  <= '1';
                     raw_sign   <= sum_sign_s;
                     raw_e_base <= e_base_r1;
-                    raw_mag    <= sum_abs_s;
+                    raw_mag    <= sum_abs_s(FM+G downto 0);
 
                     -- Normal decoded output.
                     so <= sum_sign_s;

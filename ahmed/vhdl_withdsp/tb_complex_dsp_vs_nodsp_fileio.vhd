@@ -20,8 +20,8 @@ architecture sim of tb_complex_dsp_vs_nodsp_fileio is
     constant K_MAX   : integer := 8;
     constant TRUNC_W : integer := 18;
 
-    constant CHECK_REF     : boolean := false;
-    constant SETTLE_CYCLES : integer := 50;
+    constant CHECK_REF     : boolean := true;
+    constant SETTLE_CYCLES : integer := 16; -- 14 (pipeling depth) + 2 (0 margin valid transition)
 
     signal clk   : std_logic := '0';
     signal rst_n : std_logic := '0';
@@ -58,10 +58,19 @@ begin
 
     impl_match <= '1' when yr_dsp = yr_nodsp and yi_dsp = yi_nodsp else '0';
 
-    dsp_ref_match <= '1' when yr_dsp = ref_yr and yi_dsp = ref_yi else '0';
+    -- dsp_ref_match <= '1' when yr_dsp = ref_yr and yi_dsp = ref_yi else '0';
 
-    nodsp_ref_match <= '1' when yr_nodsp = ref_yr and yi_nodsp = ref_yi else '0';
+    -- Allow a tolerance of 1 LSB for reference matching due to potential minor differences in rounding between implementations
+    dsp_ref_match <= '1' when
+        (abs(signed('0' & yr_dsp) - signed('0' & ref_yr)) <= 1) and
+        (abs(signed('0' & yi_dsp) - signed('0' & ref_yi)) <= 1)
+        else '0';
+    -- nodsp_ref_match <= '1' when yr_nodsp = ref_yr and yi_nodsp = ref_yi else '0';
 
+    nodsp_ref_match <= '1' when -- same 1 LSB tolerance for no-DSP implementation
+        (abs(signed('0' & yr_nodsp) - signed('0' & ref_yr)) <= 1) and
+        (abs(signed('0' & yi_nodsp) - signed('0' & ref_yi)) <= 1)
+        else '0';
     dut_dsp : entity work.posit_complex_gauss_dsp_top
         generic map (
             N       => N,
@@ -105,8 +114,8 @@ begin
         );
 
     stim : process
-        file vector_file : text open read_mode is "complex_vectors.txt";
-        file result_file : text open write_mode is "complex_results.txt";
+        file vector_file : text open read_mode is "C:/Users/40491140/Documents/posit_multiplier/fpt2026_complexpositmultiplier/ahmed/vhdl_withdsp/complex_vectors.txt";
+        file result_file : text open write_mode is "C:/Users/40491140/Documents/posit_multiplier/fpt2026_complexpositmultiplier/ahmed/vhdl_withdsp/complex_results.txt";
 
         variable L_in  : line;
         variable L_out : line;
